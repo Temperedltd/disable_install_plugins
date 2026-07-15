@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Disable Install Plugins
  * Description: Restrict selected plugin-management controls in wp-admin without affecting WP-CLI or automated updates.
- * Version: 0.1.0
+ * Version: 0.1.1
  * Requires at least: 7.0
  * Requires PHP: 8.2
  * Author: Tempered Ltd
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TEMPERED_DISABLE_INSTALL_PLUGINS_VERSION', '0.1.0' );
+define( 'TEMPERED_DISABLE_INSTALL_PLUGINS_VERSION', '0.1.1' );
 define( 'TEMPERED_DISABLE_INSTALL_PLUGINS_FILE', __FILE__ );
 define( 'TEMPERED_DISABLE_INSTALL_PLUGINS_PATH', plugin_dir_path( __FILE__ ) );
 

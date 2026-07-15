@@ -20,6 +20,26 @@ final class PluginMetadataTest extends TestCase {
 		self::assertStringContainsString( 'Requires PHP: 8.2', $contents );
 	}
 
+	public function test_plugin_loader_and_runtime_versions_match(): void {
+		$plugin_contents = file_get_contents( dirname( __DIR__, 2 ) . '/disable-install-plugins.php' );
+		$loader_contents = file_get_contents( dirname( __DIR__, 2 ) . '/mu-plugin-loader.php' );
+
+		self::assertIsString( $plugin_contents );
+		self::assertIsString( $loader_contents );
+		self::assertSame( 1, preg_match( '/Version:\s+([^\s]+)/', $plugin_contents, $plugin_version ) );
+		self::assertSame( 1, preg_match( '/Version:\s+([^\s]+)/', $loader_contents, $loader_version ) );
+		self::assertSame(
+			1,
+			preg_match(
+				"/TEMPERED_DISABLE_INSTALL_PLUGINS_VERSION',\s*'([^']+)'/",
+				$plugin_contents,
+				$runtime_version
+			)
+		);
+		self::assertSame( $plugin_version[1], $loader_version[1] );
+		self::assertSame( $plugin_version[1], $runtime_version[1] );
+	}
+
 	public function test_plugin_never_mutates_roles(): void {
 		$files = array_merge(
 			array( dirname( __DIR__, 2 ) . '/disable-install-plugins.php' ),

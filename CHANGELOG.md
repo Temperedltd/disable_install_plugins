@@ -6,6 +6,15 @@ This project follows the principles of [Keep a Changelog](https://keepachangelog
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-07-15
+
+### Fixed
+
+- Reworked the release ZIP as a conventional single-plugin package so it can be installed and activated through WordPress.
+- Moved the optional must-use loader inside the packaged plugin with documented MU installation steps.
+- Applied the automatic-update setting restriction to single-plugin actions as well as bulk and AJAX actions.
+- Applied the activation restriction to WordPress' post-update plugin activation route.
+
 ## [0.1.0] - 2026-07-15
 
 ### Added
