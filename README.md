@@ -1,6 +1,6 @@
 # Disable Install Plugins
 
-Version: 0.1.0
+Version: 0.1.1
 
 Disable Install Plugins is a small WordPress must-use plugin for sites where plugin files are managed through version control, deployment tooling, or another controlled process.
 
@@ -68,13 +68,23 @@ Capability names can be changed with the dynamic `tempered_disable_install_plugi
 
 ## Installation
 
-The release ZIP is arranged for WordPress' must-use plugin loader:
+### Conventional Plugin
 
-1. Extract the ZIP directly into `wp-content/mu-plugins`.
-2. Confirm that `wp-content/mu-plugins/disable-install-plugins.php` and the `wp-content/mu-plugins/disable-install-plugins/` directory both exist.
-3. Check the Must-Use section of the Plugins screen.
+The release ZIP is a standard WordPress plugin package:
 
-No activation step or admin settings screen is provided. For development, the repository can also be placed in `wp-content/plugins/disable-install-plugins` and activated as a conventional plugin.
+1. Go to Plugins > Add Plugin > Upload Plugin.
+2. Upload the release ZIP and choose Install Now.
+3. Activate Disable Install Plugins.
+
+### Must-Use Plugin
+
+To install the same release as a must-use plugin:
+
+1. Extract the `disable-install-plugins/` directory into `wp-content/mu-plugins/`.
+2. Copy `wp-content/mu-plugins/disable-install-plugins/mu-plugin/disable-install-plugins.php` to `wp-content/mu-plugins/disable-install-plugins.php`.
+3. Confirm that Disable Install Plugins appears in the Must-Use section of the Plugins screen.
+
+No activation step or admin settings screen is provided in must-use mode. The loader is deliberately nested under its own `mu-plugin/` directory so WordPress does not detect it as a second conventional plugin.
 
 ## Development
 
@@ -93,7 +103,7 @@ composer check
 Build and inspect a production release ZIP:
 
 ```bash
-bash scripts/release-build.sh build-zip "$PWD" /tmp 0.1.0
+bash scripts/release-build.sh build-zip "$PWD" /tmp 0.1.1
 ```
 
 ## Releases

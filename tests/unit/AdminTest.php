@@ -47,8 +47,11 @@ final class AdminTest extends TestCase {
 	public function test_request_routes_map_only_to_ui_operations(): void {
 		self::assertSame( INSTALL, request_operation( 'plugin-install.php', '' ) );
 		self::assertSame( INSTALL, request_operation( 'update.php', 'install-plugin' ) );
+		self::assertSame( ACTIVATE, request_operation( 'update.php', 'activate-plugin' ) );
 		self::assertSame( DELETE, request_operation( 'plugins.php', 'delete-selected' ) );
 		self::assertSame( ACTIVATE, request_operation( 'plugins.php', 'deactivate' ) );
+		self::assertSame( AUTO_UPDATES, request_operation( 'plugins.php', 'enable-auto-update' ) );
+		self::assertSame( AUTO_UPDATES, request_operation( 'plugins.php', 'disable-auto-update' ) );
 		self::assertSame( AUTO_UPDATES, request_operation( 'plugins.php', 'enable-auto-update-selected' ) );
 		self::assertNull( request_operation( 'plugins.php', 'update-selected' ) );
 		self::assertNull( request_operation( 'index.php', '' ) );

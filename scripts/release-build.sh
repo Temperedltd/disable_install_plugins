@@ -112,6 +112,7 @@ build_zip() {
 	local package_name="disable-install-plugins"
 	local build_dir="$output_dir/build-$package_name-$version"
 	local plugin_dir="$build_dir/$package_name"
+	local mu_loader_dir="$plugin_dir/mu-plugin"
 	local zip_file="$output_dir/$package_name-$version.zip"
 
 	validate_version "$version"
@@ -121,7 +122,7 @@ build_zip() {
 		return 1
 	fi
 
-	mkdir -p "$plugin_dir"
+	mkdir -p "$plugin_dir" "$mu_loader_dir"
 
 	copy_required_file "$source_dir" "$plugin_dir" 'disable-install-plugins.php'
 	copy_required_file "$source_dir" "$plugin_dir" 'README.md'
@@ -135,11 +136,11 @@ build_zip() {
 	fi
 
 	cp -R "$source_dir/includes" "$plugin_dir/includes"
-	cp "$source_dir/mu-plugin-loader.php" "$build_dir/disable-install-plugins.php"
+	cp "$source_dir/mu-plugin-loader.php" "$mu_loader_dir/disable-install-plugins.php"
 
 	(
 		cd "$build_dir"
-		zip -qr "$zip_file" 'disable-install-plugins.php' "$package_name"
+		zip -qr "$zip_file" "$package_name"
 	)
 
 	printf '%s\n' "$zip_file"

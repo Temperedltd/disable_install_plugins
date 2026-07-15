@@ -16,10 +16,12 @@
         "lint": "phpcs",
         "lint:php": "find . -path ./vendor -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l",
         "test": "phpunit",
+        "test:release": "bash tests/release-package.sh",
         "check": [
             "@lint:php",
             "@lint",
-            "@test"
+            "@test",
+            "@test:release"
         ]
     },
     "config": {

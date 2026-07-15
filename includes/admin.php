@@ -198,6 +198,10 @@ function request_operation( string $page, string $action ): ?string {
 		return INSTALL;
 	}
 
+	if ( 'update.php' === $page && 'activate-plugin' === $action ) {
+		return ACTIVATE;
+	}
+
 	if ( 'update.php' === $page && 'delete-plugin' === $action ) {
 		return DELETE;
 	}
@@ -211,7 +215,18 @@ function request_operation( string $page, string $action ): ?string {
 			return DELETE;
 		}
 
-		if ( in_array( $action, array( 'enable-auto-update-selected', 'disable-auto-update-selected' ), true ) ) {
+		if (
+			in_array(
+				$action,
+				array(
+					'enable-auto-update',
+					'disable-auto-update',
+					'enable-auto-update-selected',
+					'disable-auto-update-selected',
+				),
+				true
+			)
+		) {
 			return AUTO_UPDATES;
 		}
 	}
